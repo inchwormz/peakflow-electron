@@ -1170,7 +1170,8 @@ export function registerIpcHandlers(): void {
       platform: process.platform,
       arch: process.arch,
       translated: app.runningUnderARM64Translation,
-      isDev: is.dev
+      isDev: is.dev,
+      isStore: process.windowsStore === true
     })
   )
   ipcMain.handle(IPC_INVOKE.APP_CHECK_UPDATES, async (): Promise<void> => {
@@ -1269,7 +1270,9 @@ export function registerIpcHandlers(): void {
   ipcMain.handle(
     IPC_INVOKE.APP_SET_AUTO_START,
     (_event, enabled: boolean): boolean => {
-      app.setLoginItemSettings({ openAtLogin: enabled })
+      // Store builds start at login through the package's startup task instead
+      if (process.windowsStore) return app.getLoginItemSettings().openAtLogin
+      app.setLoginItemSettings({ openAtLogin: enabled === true })
       return app.getLoginItemSettings().openAtLogin
     }
   )

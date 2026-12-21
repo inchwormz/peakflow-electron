@@ -202,22 +202,25 @@ export function buildContextMenu(): Electron.Menu {
     { type: 'separator' }
   )
 
+  // Microsoft Store builds: Windows starts the app at login (the package's
+  // startup task, switched in Settings > Apps > Startup) and the Store updates it
+  const store = process.windowsStore === true
   template.push(
-    {
+    ...(store ? [] : [{
       label: 'Launch at Login',
       type: 'checkbox',
       checked: !is.dev && app.getLoginItemSettings().openAtLogin,
       enabled: !is.dev,
-      click: (menuItem): void => {
+      click: (menuItem: Electron.MenuItem): void => {
         app.setLoginItemSettings({ openAtLogin: menuItem.checked })
       }
-    },
+    } as Electron.MenuItemConstructorOptions,
     {
       label: 'Check for Updates',
       click: (): void => {
         checkForUpdates()
       }
-    },
+    }]),
     {
       label: 'Report a Bug',
       submenu: [

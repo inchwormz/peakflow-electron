@@ -1,0 +1,26 @@
+# Microsoft Store (MSIX) build of PeakFlow for Windows.
+# Build on Windows with `npm run build:store`, or run the "Microsoft Store build"
+# GitHub Actions workflow. The identity values below come from Partner Center >
+# PeakFlow (Store ID 9P9PF5SPXSRN) > Product identity. They are public
+# identifiers. The Store re-signs the package.
+extends: ./electron-builder.yml
+win:
+  target:
+    - target: appx
+      arch:
+        - x64
+appx:
+  identityName: Peakflow.PeakFlow
+  publisher: CN=B028CD98-D9C1-4862-9FB0-D420680D5359
+  publisherDisplayName: Peakflow
+  applicationId: PeakFlow
+  displayName: PeakFlow
+  backgroundColor: transparent
+  languages:
+    - en-US
+  # Start at login through the package's startup task (Settings > Apps > Startup);
+  # app.setLoginItemSettings has no effect in an MSIX package
+  addAutoLaunchExtension: true
+  artifactName: PeakFlow-Store-${version}.${ext}
+# The Store delivers updates, so nothing is published to GitHub Releases
+publish: null

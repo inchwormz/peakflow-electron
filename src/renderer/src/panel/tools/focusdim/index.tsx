@@ -8,6 +8,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { IPC_INVOKE, IPC_SEND } from '@shared/ipc-types'
+import type { AppInfo } from '@shared/ipc-types'
 import type { PanelToolModule } from '../../types'
 import { invoke, useIpcEvent, useInvoke, formatAccelerator, isMac, builtInKey } from '../../hooks'
 import { AppIcon, Empty, Grp, IconBtn, Note, Rec, Row, Seg, SliderRow, TextTabs, Toggle } from '../../kit'
@@ -167,6 +168,7 @@ function Main(): React.JSX.Element {
 function Settings(): React.JSX.Element {
   const [s, patch] = useFocusDim()
   const [autoStart, , setAutoStart] = useInvoke<boolean>(IPC_INVOKE.APP_GET_AUTO_START)
+  const [info] = useInvoke<AppInfo>(IPC_INVOKE.APP_GET_INFO)
   const [displays] = useInvoke<DisplayInfo[]>(IPC_INVOKE.FOCUSDIM_GET_DISPLAYS)
   const [hex, setHex] = useState('')
   useEffect(() => {
@@ -232,7 +234,7 @@ function Settings(): React.JSX.Element {
       <Grp>
         <Row label="Hide when the desktop is focused" right={<Toggle label="Hide when the desktop is focused" checked={s.autoRevealDesktop} onChange={(v) => setCfg('auto_reveal_desktop', v, { autoRevealDesktop: v })} />} />
         <Row label="Fade while dragging a window" right={<Toggle label="Fade while dragging a window" checked={s.dragEscape} onChange={(v) => setCfg('drag_escape', v, { dragEscape: v })} />} />
-        <Row
+        {info?.isStore ? null : <Row
           label="Launch PeakFlow at login"
           sub="Applies to all tools"
           right={
@@ -242,7 +244,7 @@ function Settings(): React.JSX.Element {
               onChange={() => invoke<boolean>(IPC_INVOKE.APP_SET_AUTO_START, !autoStart).then((v) => setAutoStart(!!v)).catch(() => {})}
             />
           }
-        />
+        />}
       </Grp>
       <Grp>
         <Row label="Excluded apps" value={s.excludedApps.length || 'None'} go="focusdim/excluded" />
