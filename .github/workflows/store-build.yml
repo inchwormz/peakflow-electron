@@ -4,8 +4,6 @@
 #
 # Repository variables it reads (Settings > Actions > Variables).
 # All of these are public values:
-#   MS_STORE_IDENTITY_NAME, MS_STORE_PUBLISHER, MS_STORE_PUBLISHER_NAME
-#     from Partner Center > PeakFlow > Product identity
 #   MAIN_VITE_DICTATION_TOPUP_URL_5, _10, _20
 #     the public Lemon Squeezy checkout links for dictation top-ups
 name: Microsoft Store build
@@ -20,9 +18,6 @@ jobs:
   msix:
     runs-on: windows-latest
     env:
-      MS_STORE_IDENTITY_NAME: ${{ vars.MS_STORE_IDENTITY_NAME }}
-      MS_STORE_PUBLISHER: ${{ vars.MS_STORE_PUBLISHER }}
-      MS_STORE_PUBLISHER_NAME: ${{ vars.MS_STORE_PUBLISHER_NAME }}
       MAIN_VITE_DICTATION_TOPUP_URL_5: ${{ vars.MAIN_VITE_DICTATION_TOPUP_URL_5 }}
       MAIN_VITE_DICTATION_TOPUP_URL_10: ${{ vars.MAIN_VITE_DICTATION_TOPUP_URL_10 }}
       MAIN_VITE_DICTATION_TOPUP_URL_20: ${{ vars.MAIN_VITE_DICTATION_TOPUP_URL_20 }}
@@ -32,12 +27,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Check the Store identity is set
-        shell: bash
-        run: |
-          for v in MS_STORE_IDENTITY_NAME MS_STORE_PUBLISHER MS_STORE_PUBLISHER_NAME; do
-            if [ -z "${!v}" ]; then echo "::error::Repository variable $v is not set"; exit 1; fi
-          done
       - run: npm ci
       - run: npm run build:store
       - uses: actions/upload-artifact@v4
