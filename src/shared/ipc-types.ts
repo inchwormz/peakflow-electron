@@ -15,6 +15,8 @@ export interface AppInfo {
   arch: string
   translated: boolean
   isDev: boolean
+  /** Installed from the Microsoft Store (MSIX): the Store handles updates and login start. */
+  isStore: boolean
 }
 
 // ─── Security / Licensing ────────────────────────────────────────────────────

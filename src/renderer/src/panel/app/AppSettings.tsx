@@ -94,7 +94,7 @@ function Home(): React.JSX.Element {
         <Row label="Keyboard shortcuts" icon="keyboard" go="app/hotkeys" />
       </Grp>
       <Grp>
-        <Row
+        {info?.isStore ? null : <Row
           label="Launch at login"
           icon="power"
           sub={info?.isDev ? 'Not available in a test build' : undefined}
@@ -106,8 +106,8 @@ function Home(): React.JSX.Element {
               onChange={() => invoke<boolean>(IPC_INVOKE.APP_SET_AUTO_START, !autoStart).then((v) => setAutoStart(!!v)).catch(() => {})}
             />
           }
-        />
-        <Row label="Updates" icon="refresh" value={info ? `v${info.version}` : ''} go="app/updates" />
+        />}
+        {info?.isStore ? null : <Row label="Updates" icon="refresh" value={info ? `v${info.version}` : ''} go="app/updates" />}
         {isMac() ? <Row label="Set up on this Mac" icon="shield" go="app/setup" /> : null}
       </Grp>
       <Grp>

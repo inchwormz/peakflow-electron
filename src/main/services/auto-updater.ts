@@ -509,6 +509,7 @@ async function checkForMacUpdates(silent: boolean): Promise<void> {
  * when an update is ready.
  */
 export async function checkForUpdates(silent = false): Promise<void> {
+  if (process.windowsStore) return // the Store updates Store builds
   if (isMac) {
     return checkForMacUpdates(silent)
   }
@@ -520,6 +521,11 @@ export async function checkForUpdates(silent = false): Promise<void> {
  * and every 4 hours while PeakFlow runs.
  */
 export function initAutoUpdater(): void {
+  // Microsoft Store builds are updated by the Store, never by this updater
+  if (process.windowsStore) {
+    console.log('[AutoUpdater] Microsoft Store build: updates come from the Store')
+    return
+  }
   if (isMac && MAC_DMG_ARCH === 'arm64' && process.arch === 'x64') {
     console.log('[AutoUpdater] An Intel build is running on Apple silicon; the Apple silicon download will be offered.')
   }
